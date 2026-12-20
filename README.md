@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211
+
 # SpeakerStudio
 
 > **[Read the Editorial Showcase ](https://rezamoradi.github.io/SpeakerStudio/)** — A visual, article-style overview of SpeakerStudio.
