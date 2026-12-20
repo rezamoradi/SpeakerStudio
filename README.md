@@ -1,6 +1,5 @@
 
 
-https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211
 
 # SpeakerStudio
 
@@ -14,7 +13,7 @@ SpeakerStudio is a standalone desktop application designed for users and teams w
 
 ## Demo & Showcase
 
-> **[Add your clean demo video or GIF here — e.g., `docs/demo.mp4` or drag-and-drop into the GitHub editor]**
+> **[https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211]**
 
 ---
 
