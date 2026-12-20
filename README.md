@@ -13,7 +13,7 @@ SpeakerStudio is a standalone desktop application designed for users and teams w
 
 ## Demo & Showcase
 
-> **[https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211]**
+> **https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211**
 
 ---
 
