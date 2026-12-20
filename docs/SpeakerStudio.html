@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpeakerStudio — Editorial Showcase</title>
+  <style>
+    :root {
+      --bg: #090c14;
+      --surface: #111626;
+      --surface-2: #171e33;
+      --ink: #f3f6ff;
+      --muted: #9aa7c7;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --rose: #fb7185;
+      --line: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 460px at 15% -5%, rgba(139,92,246,.28), transparent 60%),
+        radial-gradient(800px 420px at 88% 5%, rgba(34,211,238,.18), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 64px 24px 110px; }
+    .badge {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.35);
+      color: #ddd6fe; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      line-height: 1.08; letter-spacing: -.03em; margin: 18px 0 20px;
+    }
+    .subtitle { font-size: 1.2rem; color: var(--muted); max-width: 64ch; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin: 36px 0 48px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+    }
+    .card .num { font-size: 2rem; font-weight: 800; color: #fff; }
+    .card .cap { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+    article section { margin-top: 52px; }
+    h2 { font-size: 1.65rem; letter-spacing: -.02em; margin: 0 0 14px; }
+    p { color: #dce3f7; margin: 0 0 16px; }
+    .quote {
+      border-left: 3px solid var(--cyan);
+      background: rgba(255,255,255,.03);
+      padding: 18px 22px; border-radius: 0 14px 14px 0;
+      color: var(--ink); font-size: 1.05rem; margin: 24px 0;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+    .chart-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 24px; margin-top: 18px;
+    }
+    .bar-row { margin-bottom: 16px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 6px; }
+    .track { height: 12px; background: rgba(255,255,255,.07); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; }
+    .foot { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Editorial Feature · Local Desktop Software</span>
+    <h1>A Quiet, Private Studio for Multi-Speaker Audio</h1>
+    <p class="subtitle">
+      Why SpeakerStudio is built as a self-contained local workspace—combining privacy,
+      predictable GPU budgets, responsive review controls, and honest hardware expectations.
+    </p>
+
+    <div class="metrics">
+      <div class="card">
+        <div class="num">~7 s/min</div>
+        <div class="cap">Core processing on RTX 4080 SUPER</div>
+      </div>
+      <div class="card">
+        <div class="num">4.2 GB</div>
+        <div class="cap">Peak dedicated VRAM measured</div>
+      </div>
+      <div class="card">
+        <div class="num">100%</div>
+        <div class="cap">Offline execution with zero uploads</div>
+      </div>
+      <div class="card">
+        <div class="num">0 B</div>
+        <div class="cap">Pre-bundled transcription weights</div>
+      </div>
+    </div>
+
+    <article>
+      <section>
+        <h2>Designed Around Real Work, Not Cloud Limits</h2>
+        <p>
+          Teams handling sensitive interviews, multi-person discussions, or private archives rarely want
+          to upload raw recordings to a third-party service. SpeakerStudio treats local ownership as the
+          starting point rather than an afterthought.
+        </p>
+        <div class="quote">
+          “Good desktop software respects two budgets at once: the user’s attention during review,
+          and the workstation’s memory across long sessions.”
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Focused Review Experience</h3>
+            <p style="color:var(--muted);margin:0;">
+              Horizontal zoom, concurrent playback during transcription, common media compatibility,
+              and clear unresolved markers keep editing calm and verifiable.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Lean Release Footprint</h3>
+            <p style="color:var(--muted);margin:0;">
+              Self-contained packaging avoids external repository drift while letting users manage
+              optional transcription weights on their own terms.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>How Hardware Shapes Turnaround</h2>
+        <p>
+          On the reference workstation (i9-14900K, 63.7 GB DDR5, RTX 4080 SUPER 16 GB), core review
+          runs well ahead of real time[cite: 14, 15]. Adding transcription is where hardware choice
+          matters most—making a lighter transcription profile the pragmatic default for client delivery[cite: 14].
+        </p>
+
+        <div class="chart-box">
+          <div class="bar-row">
+            <div class="bar-meta"><span>Core Only (Reference GPU)</span><span>~7 s/min</span></div>
+            <div class="track"><div class="fill" style="width:12%;background:var(--cyan);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Core + Fast Transcription (Reference GPU)</span><span>~18 s/min (ASR)</span></div>
+            <div class="track"><div class="fill" style="width:32%;background:var(--violet);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Core + Heavy Transcription (Reference GPU)</span><span>~73 s/min</span></div>
+            <div class="track"><div class="fill" style="width:88%;background:var(--rose);"></div></div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Hardware Class</th>
+              <th>Basis</th>
+              <th>Core Only (s/min)</th>
+              <th>Core + Heavy Transcription (s/min)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>CPU-Only (i9-class)</td><td>Measured</td><td>~40</td><td>~69</td></tr>
+            <tr><td>Entry GPU (12 GB class)</td><td>Estimated</td><td>~16</td><td>~160</td></tr>
+            <tr><td>Reference GPU (16 GB class)</td><td>Measured</td><td>~7</td><td>~73</td></tr>
+            <tr><td>Flagship GPU (24 GB class)</td><td>Estimated</td><td>~3</td><td>~26</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Practical Caveats for Buyers</h2>
+        <p>
+          Measurements reflect a single 45.1-second, three-speaker test clip scaled to one minute[cite: 14, 15].
+          Heavy crosstalk, larger speaker counts, cold starts, or flaky GPU drivers can shift real-world
+          timings, and ambiguous segments remain safely flagged for human review[cite: 14, 15].
+        </p>
+      </section>
+    </article>
+
+    <div class="foot">
+      SpeakerStudio · Offline Desktop Showcase · Figures sourced from project benchmark records[cite: 14, 15].
+    </div>
+  </div>
+</body>
+</html>
