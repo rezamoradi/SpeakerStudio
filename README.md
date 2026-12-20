@@ -1,6 +1,6 @@
 # SpeakerStudio
 
-> **[Read the Editorial Showcase (`docs/index.html`)](https://<username>.github.io/<repo-name>/)** — A visual, article-style overview of SpeakerStudio.
+> **[Read the Editorial Showcase (`docs/index.html`)](https://rezamoradi.github.io/SpeakerStudio/)** — A visual, article-style overview of SpeakerStudio.
 
 **An offline-first desktop studio built for privacy, speed, and everyday local productivity.**
 
