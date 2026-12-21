@@ -10,10 +10,12 @@
 SpeakerStudio is a standalone desktop application designed for users and teams who want to work with multi-speaker recordings on their own hardware without sending files to external servers, waiting on cloud queues, or managing recurring subscription fees.
 
 ---
-
+[Watch the Desktop Walkthrough](https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211)
 ## Demo & Showcase
 
-[Watch the Desktop Walkthrough](https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211)
+[![SpeakerStudio Walkthrough](docs/demo-preview.png)](https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211)
+
+[Watch full walkthrough video](https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211)
 ---
 
 ## Why SpeakerStudio Exists
