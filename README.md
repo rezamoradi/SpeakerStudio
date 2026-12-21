@@ -29,7 +29,7 @@ Peak GPU memory with fast transcription: about 4.2 GB. See [BENCHMARKS.md](BENCH
 
 ## Limitations
 
-Heavy overlapping speech and very similar voices may need manual review. Transcription needs a local model.
+Heavy overlapping speech and very similar voices may need manual review. Transcription needs a local model and GPU.
 
 ## License
 
