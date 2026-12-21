@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SpeakerStudio — Editorial Showcase</title>
+  <title>SpeakerStudio — Editorial Showcase & Licensing</title>
   <style>
     :root {
       --bg: #090c14;
@@ -14,20 +14,30 @@
       --violet: #8b5cf6;
       --cyan: #22d3ee;
       --rose: #fb7185;
+      --emerald: #34d399;
       --line: rgba(255,255,255,.1);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(900px 460px at 15% -5%, rgba(139,92,246,.28), transparent 60%),
-        radial-gradient(800px 420px at 88% 5%, rgba(34,211,238,.18), transparent 55%),
+        radial-gradient(920px 480px at 14% -6%, rgba(139,92,246,.28), transparent 60%),
+        radial-gradient(820px 440px at 88% 4%, rgba(34,211,238,.18), transparent 55%),
         var(--bg);
       color: var(--ink);
       line-height: 1.75;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 64px 24px 110px; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 56px 24px 110px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 36px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; color: #fff; text-decoration: none; }
+    .nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: .92rem; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover { color: #fff; }
     .badge {
       display: inline-flex; gap: 8px; align-items: center;
       padding: 6px 14px; border-radius: 999px;
@@ -35,13 +45,25 @@
       color: #ddd6fe; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
     }
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.7rem);
-      line-height: 1.08; letter-spacing: -.03em; margin: 18px 0 20px;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08; letter-spacing: -.03em; margin: 18px 0 18px;
     }
-    .subtitle { font-size: 1.2rem; color: var(--muted); max-width: 64ch; }
+    .subtitle { font-size: 1.18rem; color: var(--muted); max-width: 66ch; margin: 0 0 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: .95rem;
+      text-decoration: none; border: 1px solid var(--line); transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #6366f1);
+      color: #fff; border-color: transparent;
+    }
+    .btn-ghost { background: rgba(255,255,255,.04); color: var(--ink); }
     .metrics {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px; margin: 36px 0 48px;
+      gap: 16px; margin: 0 0 48px;
     }
     .card {
       background: linear-gradient(180deg, var(--surface-2), var(--surface));
@@ -49,16 +71,25 @@
     }
     .card .num { font-size: 2rem; font-weight: 800; color: #fff; }
     .card .cap { color: var(--muted); font-size: .92rem; margin-top: 4px; }
-    article section { margin-top: 52px; }
+    section { margin-top: 52px; }
     h2 { font-size: 1.65rem; letter-spacing: -.02em; margin: 0 0 14px; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
     p { color: #dce3f7; margin: 0 0 16px; }
+    .muted { color: var(--muted); }
     .quote {
       border-left: 3px solid var(--cyan);
       background: rgba(255,255,255,.03);
       padding: 18px 22px; border-radius: 0 14px 14px 0;
       color: var(--ink); font-size: 1.05rem; margin: 24px 0;
     }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .tier-tag {
+      display: inline-block; font-size: .78rem; font-weight: 700;
+      color: var(--cyan); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px;
+    }
+    ul.clean { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    ul.clean li { margin-bottom: 6px; }
     table {
       width: 100%; border-collapse: collapse; margin-top: 14px;
       background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
@@ -74,55 +105,85 @@
     .bar-meta { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 6px; }
     .track { height: 12px; background: rgba(255,255,255,.07); border-radius: 999px; overflow: hidden; }
     .fill { height: 100%; border-radius: 999px; }
-    .foot { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .purchase-box {
+      background: linear-gradient(135deg, rgba(139,92,246,.16), rgba(34,211,238,.09));
+      border: 1px solid rgba(139,92,246,.35);
+      border-radius: 22px; padding: 28px;
+    }
+    .email-pill {
+      display: inline-block; padding: 8px 14px; border-radius: 10px;
+      background: rgba(9,12,20,.65); border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff;
+    }
+    .foot {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <span class="badge">Editorial Feature · Local Desktop Software</span>
+    <header class="topbar">
+      <a class="brand" href="#">SpeakerStudio</a>
+      <nav class="nav">
+        <a href="#demo">Demo</a>
+        <a href="#experience">Experience</a>
+        <a href="#benchmarks">Hardware</a>
+        <a href="#purchase">Purchase &amp; Licensing</a>
+      </nav>
+    </header>
+
+    <span class="badge">Editorial Feature · Offline Desktop Software</span>
     <h1>A Quiet, Private Studio for Multi-Speaker Audio</h1>
     <p class="subtitle">
       Why SpeakerStudio is built as a self-contained local workspace—combining privacy,
       predictable GPU budgets, responsive review controls, and honest hardware expectations.
     </p>
 
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#purchase">Request Purchase &amp; License</a>
+      <a class="btn btn-ghost" href="#demo">Watch Walkthrough</a>
+    </div>
+
     <div class="metrics">
       <div class="card">
         <div class="num">~7 s/min</div>
-        <div class="cap">Core processing on RTX 4080 SUPER</div>
+        <div class="cap">Core processing on RTX 4080 SUPER[cite: 14, 15]</div>
       </div>
       <div class="card">
         <div class="num">4.2 GB</div>
-        <div class="cap">Peak dedicated VRAM measured</div>
+        <div class="cap">Peak dedicated VRAM measured[cite: 14, 15]</div>
       </div>
       <div class="card">
         <div class="num">100%</div>
-        <div class="cap">Offline execution with zero uploads</div>
+        <div class="cap">Offline execution with zero uploads[cite: 14, 15]</div>
       </div>
       <div class="card">
         <div class="num">0 B</div>
         <div class="cap">Pre-bundled transcription weights</div>
       </div>
     </div>
-    <section aria-label="Product demo video" style="margin: 0 0 48px;">
+
+    <section id="demo" aria-label="Product demo video">
       <h2>Walkthrough Video</h2>
-      <div class="card" style="padding: 16px;">
+      <div class="card" style="padding: 18px;">
         <video
           controls
           playsinline
           preload="metadata"
           style="width: 100%; max-height: 540px; border-radius: 14px; display: block; background: #06080f;"
-          src="https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211"
         >
-          Your browser does not support embedded video.
+          <source src="https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211" type="video/mp4" />
         </video>
-        <p style="color: var(--muted); font-size: .9rem; margin: 12px 4px 0;">
-          Having trouble with the player?
-          <a href="https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211" style="color: var(--cyan);">Open the video directly</a>.
+        <p class="muted" style="font-size: .92rem; margin: 12px 4px 0;">
+          If the embedded player does not load,
+          <a href="https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211" target="_blank" rel="noopener" style="color: var(--cyan);">open the walkthrough video directly</a>.
         </p>
       </div>
     </section>
-    <article>
+
+    <article id="experience">
       <section>
         <h2>Designed Around Real Work, Not Cloud Limits</h2>
         <p>
@@ -134,25 +195,25 @@
           “Good desktop software respects two budgets at once: the user’s attention during review,
           and the workstation’s memory across long sessions.”
         </div>
-        <div class="two-col">
+        <div class="grid-2">
           <div class="card">
-            <h3 style="margin:0 0 8px;">Focused Review Experience</h3>
-            <p style="color:var(--muted);margin:0;">
-              Horizontal zoom, concurrent playback during transcription, common media compatibility,
+            <h3>Focused Review Experience</h3>
+            <p class="muted" style="margin: 0;">
+              Horizontal zoom, concurrent playback during transcription, everyday media compatibility,
               and clear unresolved markers keep editing calm and verifiable.
             </p>
           </div>
           <div class="card">
-            <h3 style="margin:0 0 8px;">Lean Release Footprint</h3>
-            <p style="color:var(--muted);margin:0;">
-              Self-contained packaging avoids external repository drift while letting users manage
-              optional transcription weights on their own terms.
+            <h3>Lean Release Footprint</h3>
+            <p class="muted" style="margin: 0;">
+              Self-contained packaging avoids external repository drift while letting users load and
+              release optional transcription weights on their own terms.
             </p>
           </div>
         </div>
       </section>
 
-      <section>
+      <section id="benchmarks">
         <h2>How Hardware Shapes Turnaround</h2>
         <p>
           On the reference workstation (i9-14900K, 63.7 GB DDR5, RTX 4080 SUPER 16 GB), core review
@@ -193,6 +254,56 @@
         </table>
       </section>
 
+      <section id="purchase">
+        <h2>Purchase &amp; Commercial Licensing</h2>
+        <div class="purchase-box">
+          <p style="margin-top: 0;">
+            SpeakerStudio is distributed under a <strong>Proprietary / All Rights Reserved</strong> license.
+            Direct purchases, workstation seats, and custom local deployments are handled by email:
+            <a class="email-pill" href="mailto:moradi2reza89@gmail.com?subject=SpeakerStudio%20Purchase%20Inquiry">moradi2reza89@gmail.com</a>
+          </p>
+
+          <div class="grid-3" style="margin-top: 20px;">
+            <div class="card">
+              <div class="tier-tag">Individual</div>
+              <h3>Single-Workstation License</h3>
+              <p class="muted">For independent editors, researchers, and private local reviews.</p>
+              <ul class="clean">
+                <li>1 offline Windows workstation</li>
+                <li>Self-contained release build</li>
+                <li>BYO local transcription weights</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="tier-tag" style="color: var(--violet);">Studio</div>
+              <h3>Team &amp; Agency Pack</h3>
+              <p class="muted">For production teams with recurring multi-speaker turnaround.</p>
+              <ul class="clean">
+                <li>Multi-seat volume terms</li>
+                <li>Hardware sizing guidance</li>
+                <li>Priority update notes</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="tier-tag" style="color: var(--emerald);">Enterprise</div>
+              <h3>Air-Gapped Deployment</h3>
+              <p class="muted">For organizations requiring strict compliance and custom onboarding.</p>
+              <ul class="clean">
+                <li>Custom procurement invoice</li>
+                <li>Internal policy &amp; asset review</li>
+                <li>Dedicated integration support</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cta-row" style="margin: 22px 0 0;">
+            <a class="btn btn-primary" href="mailto:moradi2reza89@gmail.com?subject=SpeakerStudio%20Purchase%20Inquiry&body=Plan%20interest%3A%20%0AGPU%20%2F%20OS%3A%20%0ATeam%20size%3A%20">
+              Email to Buy
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section>
         <h2>Practical Caveats for Buyers</h2>
         <p>
@@ -203,9 +314,10 @@
       </section>
     </article>
 
-    <div class="foot">
-      SpeakerStudio · Offline Desktop Showcase · Figures sourced from project benchmark records[cite: 14, 15].
-    </div>
+    <footer class="foot">
+      <span>SpeakerStudio · Proprietary / All Rights Reserved · Figures sourced from project benchmark records[cite: 14, 15].</span>
+      <a href="mailto:moradi2reza89@gmail.com" style="color: var(--cyan); text-decoration: none;">moradi2reza89@gmail.com</a>
+    </footer>
   </div>
 </body>
 </html>
