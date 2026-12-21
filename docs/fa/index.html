@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakerStudio | تشخیص گوینده، جداسازی صدا و تبدیل صوت به متن فارسی (آفلاین)</title>
+<meta name="description" content="نرم‌افزار آفلاین ویندوز برای تشخیص گوینده، جداسازی صدای هم‌زمان و تبدیل صوت فارسی به متن. فایل‌ها روی کامپیوتر خودتان می‌مانند.">
+<link rel="canonical" href="https://rezamoradi.github.io/SpeakerStudio/fa/"><link rel="alternate" hreflang="en" href="https://rezamoradi.github.io/SpeakerStudio/"><link rel="alternate" hreflang="fa" href="https://rezamoradi.github.io/SpeakerStudio/fa/">
+<style>
+    :root {
+      --bg: #090c14;
+      --surface: #111626;
+      --surface-2: #171e33;
+      --ink: #f3f6ff;
+      --muted: #9aa7c7;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --rose: #fb7185;
+      --emerald: #34d399;
+      --line: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(920px 480px at 14% -6%, rgba(139,92,246,.28), transparent 60%),
+        radial-gradient(820px 440px at 88% 4%, rgba(34,211,238,.18), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 56px 24px 110px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 36px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; color: #fff; text-decoration: none; }
+    .nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: .92rem; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover { color: #fff; }
+    .badge {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.35);
+      color: #ddd6fe; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08; letter-spacing: -.03em; margin: 18px 0 18px;
+    }
+    .subtitle { font-size: 1.18rem; color: var(--muted); max-width: 66ch; margin: 0 0 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: .95rem;
+      text-decoration: none; border: 1px solid var(--line); transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #6366f1);
+      color: #fff; border-color: transparent;
+    }
+    .btn-ghost { background: rgba(255,255,255,.04); color: var(--ink); }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin: 0 0 48px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+    }
+    .card .num { font-size: 2rem; font-weight: 800; color: #fff; }
+    .card .cap { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+    section { margin-top: 52px; }
+    h2 { font-size: 1.65rem; letter-spacing: -.02em; margin: 0 0 14px; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    p { color: #dce3f7; margin: 0 0 16px; }
+    .muted { color: var(--muted); }
+    .quote {
+      border-left: 3px solid var(--cyan);
+      background: rgba(255,255,255,.03);
+      padding: 18px 22px; border-radius: 0 14px 14px 0;
+      color: var(--ink); font-size: 1.05rem; margin: 24px 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .tier-tag {
+      display: inline-block; font-size: .78rem; font-weight: 700;
+      color: var(--cyan); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px;
+    }
+    ul.clean { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    ul.clean li { margin-bottom: 6px; }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+    .chart-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 24px; margin-top: 18px;
+    }
+    .bar-row { margin-bottom: 16px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 6px; }
+    .track { height: 12px; background: rgba(255,255,255,.07); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; }
+    .purchase-box {
+      background: linear-gradient(135deg, rgba(139,92,246,.16), rgba(34,211,238,.09));
+      border: 1px solid rgba(139,92,246,.35);
+      border-radius: 22px; padding: 28px;
+    }
+    .email-pill {
+      display: inline-block; padding: 8px 14px; border-radius: 10px;
+      background: rgba(9,12,20,.65); border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff;
+    }
+    .foot {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .scroll { overflow-x: auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style></head><body><main class="container">
+<p><a href="../" lang="en" style="color:var(--cyan)">English</a></p>
+<h1>تشخیص گوینده، جداسازی صدا و تبدیل صوت به متن، کاملاً آفلاین</h1>
+<p class="subtitle">SpeakerStudio برای جلسه‌ها و مصاحبه‌های چندنفره روی ویندوز ساخته شده است. صدای شما جایی آپلود نمی‌شود.</p>
+<section><h2>قابلیت‌ها</h2><ul>
+<li>تشخیص اینکه چه کسی چه زمانی صحبت کرده، با ردیف جدا برای هر گوینده</li>
+<li>جداسازی صدای دو یا سه نفری که هم‌زمان حرف می‌زنند، تا جای ممکن</li>
+<li>تبدیل گفتار به متن با پشتیبانی از فارسی و با مدل محلی دلخواه شما</li>
+<li>نمایش بخش‌های نامطمئن در ردیف «Unresolved» برای بازبینی</li>
+<li>بزرگ‌نمایی موج صدا و امکان پخش هنگام تبدیل به متن</li>
+<li>فرمت‌های WAV و FLAC، و با ffmpeg فرمت‌های MP3، M4A، AAC، OGG، OPUS، MP4 و MKV</li></ul></section>
+<section><h2>محدودیت‌ها</h2><p>هم‌پوشانی شدید، نویز زیاد و صداهای خیلی شبیه ممکن است نیاز به بازبینی دستی داشته باشد. مدل تبدیل به متن همراه برنامه نیست.</p></section>
+<section><h2>خرید و مجوز</h2><p><a class="btn btn-primary" href="mailto:moradi2reza89@gmail.com?subject=SpeakerStudio">درخواست خرید با ایمیل</a></p></section>
+</main></body></html>
