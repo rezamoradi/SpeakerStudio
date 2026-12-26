@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/496b2d42-f56e-4f74-a363-31ba59ecf211
 
 - **Speaker diarization:** a separate timeline lane for each speaker.
 - **Overlapping speech separation:** separates two or three simultaneous voices where it can.
-- **Transcription:** multilingual, including Persian, Arabic, English, French, Turkish and Hebrew. You choose the local model, and load or unload it as needed.
+- **Transcription:** multilingual, including Persian, Arabic, English, French and Turkish. You choose the local model, and load or unload it as needed.
 - **Unresolved track:** uncertain audio is kept for review, not silently assigned.
 - **Review tools:** waveform zoom and playback while transcribing.
 - **Offline:** recordings are not uploaded, and there is no subscription.
