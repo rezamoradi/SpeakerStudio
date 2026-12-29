@@ -31,10 +31,9 @@ Up to 8 speakers. Heavy overlap, noise and very similar voices may need manual r
 
 ## فارسی
 
-<p align="right" dir="rtl">
-
-**SpeakerStudio** نرم‌افزار آفلاین تشخیص گوینده، جداسازی صدا و تبدیل صوت فارسی به متن برای ویندوز است.
-
+<p dir="rtl" align="right">
+  <strong><span dir="ltr">SpeakerStudio</span></strong>
+  نرم‌افزار آفلاین تشخیص گوینده، جداسازی صدا و تبدیل صوت فارسی به متن برای ویندوز است.
 </p>
 
 ## License
